@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Monitoring System | ESP32</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>Smart Monitoring System</h1>
+          <p class="subtitle">Kelembapan Tanah &amp; Udara Berbasis ESP32</p>
+        </div>
+      </div>
+      <div class="status-pill" id="connStatus">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">Menghubungkan...</span>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="gauges">
+
+        <article class="card gauge-card">
+          <div class="card-label">Kelembapan Tanah</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 140 140" class="ring">
+              <circle cx="70" cy="70" r="60" class="ring-track" />
+              <circle cx="70" cy="70" r="60" class="ring-fill" id="soilRing" />
+            </svg>
+            <div class="ring-value">
+              <span id="soilValue">--</span>
+              <small>%</small>
+            </div>
+          </div>
+          <div class="card-foot">Soil Moisture Sensor</div>
+        </article>
+
+        <article class="card gauge-card">
+          <div class="card-label">Kelembapan Udara</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 140 140" class="ring">
+              <circle cx="70" cy="70" r="60" class="ring-track" />
+              <circle cx="70" cy="70" r="60" class="ring-fill ring-fill--alt" id="humidityRing" />
+            </svg>
+            <div class="ring-value">
+              <span id="humidityValue">--</span>
+              <small>%</small>
+            </div>
+          </div>
+          <div class="card-foot">Sensor DHT22</div>
+        </article>
+
+        <article class="card temp-card">
+          <div class="card-label">Suhu Udara</div>
+          <div class="temp-value">
+            <span id="tempValue">--</span>
+            <small>&deg;C</small>
+          </div>
+          <div class="temp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-foot">Sensor DHT22</div>
+        </article>
+
+      </section>
+
+      <section class="controls">
+
+        <article class="card control-card">
+          <div class="control-info">
+            <div class="control-icon pump-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3c3 3.5 6 7.09 6 10.5A6 6 0 1 1 6 13.5C6 10.09 9 6.5 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Pompa Air</h2>
+              <p class="control-state" id="pumpState">Status: Mati</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="pumpToggle" />
+            <span class="slider"></span>
+          </label>
+        </article>
+
+        <article class="card control-card">
+          <div class="control-info">
+            <div class="control-icon fan-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c0-3 2-6 5-6.5C19 8 18 11 15 12c3 1 4 4 2 6.5-3-.5-5-3.5-5-6.5Zm0 0c0 3-2 6-5 6.5C5 16 6 13 9 12c-3-1-4-4-2-6.5 3 .5 5 3.5 5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Kipas / Fan</h2>
+              <p class="control-state" id="fanState">Status: Mati</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="fanToggle" />
+            <span class="slider"></span>
+          </label>
+        </article>
+
+      </section>
+
+    </main>
+
+    <footer class="page-footer">
+      <p>Dibuat oleh <strong>Tarisha Addinnya Priadi</strong> &middot; 20122010</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
