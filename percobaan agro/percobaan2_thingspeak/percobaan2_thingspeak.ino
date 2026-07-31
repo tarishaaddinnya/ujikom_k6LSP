@@ -53,15 +53,6 @@ void setup() {
   pinMode(soilPin, INPUT);
   dht.begin();
 
-
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.println("Connecting to WiFi...");
-  }
-  Serial.println("Connected to WiFi");
-  ThingSpeak.begin(client);
-
   lcd.setCursor(5, 0);
   lcd.print("Monitoring");
   lcd.setCursor(0, 1);
@@ -137,20 +128,5 @@ void loop() {
   Serial.println("-----------------------");
   */
     displayMillis = 0;
-  }
-
-  if (thingSpeakMillis >= thingSpeakInterval) {
-    // Kirim data ke ThingSpeak
-    ThingSpeak.setField(1, temperature);
-    ThingSpeak.setField(2, humidity);
-    ThingSpeak.setField(3, soilPercentage);
-
-    int x = ThingSpeak.writeFields(channelID, writeAPIKey);
-    if (x == 200) {
-      Serial.println("Update successful.");
-    } else {
-      Serial.println("Update failed. HTTP error code: " + String(x));
-    }
-    thingSpeakMillis = 0;
   }
 }
