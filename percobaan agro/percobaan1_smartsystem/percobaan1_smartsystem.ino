@@ -5,16 +5,9 @@
 
 #define DHTPIN //masukkan pin sensor DHT
 #define DHTTYPE DHT21
-#define RELAY1_PIN //masukkan pin relay 1 
-#define RELAY2_PIN //masukkan pin relay 2
-#define RELAY3_PIN //masukkan pin relay 3
 
 DHT dht(DHTPIN, DHTTYPE);
 LiquidCrystal_I2C lcd(0x27, 20, 4);
-
-const int soilPin = ; //masukkan pin sensor soil moisture
-int soilValue;
-int soilPercentage;
 
 void setup() {
   lcd.init();
@@ -36,9 +29,6 @@ void setup() {
   pinMode(RELAY2_PIN, OUTPUT);
   pinMode(RELAY3_PIN, OUTPUT);
   // Initialize relays to OFF state
-  digitalWrite(RELAY1_PIN, HIGH);  // HIGH to turn relay OFF
-  digitalWrite(RELAY2_PIN, HIGH);  // HIGH to turn relay OFF
-  digitalWrite(RELAY3_PIN, HIGH);  // HIGH to turn relay OFF
 }
 
 void loop() {
@@ -74,19 +64,6 @@ void loop() {
   lcd.print(soilPercentage);
   lcd.setCursor(17, 3);
   lcd.print("%");
-
-  // Algoritma untuk menyalakan relay
-  if (temperature > 24 && humidity > 70) {
-    digitalWrite(RELAY1_PIN, HIGH); // Relay 1 menyala
-  } else {
-    digitalWrite(RELAY1_PIN, LOW); // Relay 1 mati
-  }
-
-  if (soilPercentage < 30) {
-    digitalWrite(RELAY3_PIN, HIGH); // Relay 2 (pompa) menyala
-  } else {
-    digitalWrite(RELAY3_PIN, LOW); // Relay 2 (pompa) mati
-  }
 
   delay(1000);
 }
